@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optische Temperatursensoren - Bachelorarbeit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="presentation">
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <section class="slide active" id="slide1">
+            <div class="slide-content title-slide">
+                <div class="title-decoration"></div>
+                <h1>Optische Temperatursensoren</h1>
+                <h2>mit Typ-K-Schnittstelle</h2>
+                <p class="subtitle">Wissenschaftliche Präsentation – Bachelorarbeit</p>
+                <div class="meta-info">
+                    <span class="badge">Messtechnik</span>
+                    <span class="badge">Sensorik</span>
+                    <span class="badge">Pyrometrie</span>
+                </div>
+                <div class="start-hint">
+                    <span>Drücke</span>
+                    <kbd>→</kbd>
+                    <span>oder klicke um zu starten</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Gliederung -->
+        <section class="slide" id="slide2">
+            <div class="slide-content">
+                <h2 class="section-title">Gliederung</h2>
+                <div class="agenda-grid">
+                    <div class="agenda-item" data-number="01">
+                        <h3>Einführung & Motivation</h3>
+                        <p>Warum optische Temperaturmessung?</p>
+                    </div>
+                    <div class="agenda-item" data-number="02">
+                        <h3>Physikalische Grundlagen</h3>
+                        <p>Planck, Wien, Stefan-Boltzmann</p>
+                    </div>
+                    <div class="agenda-item" data-number="03">
+                        <h3>Systemaufbau & Kenngrößen</h3>
+                        <p>Wie der Sensor misst</p>
+                    </div>
+                    <div class="agenda-item" data-number="04">
+                        <h3>Einflussfaktoren</h3>
+                        <p>Emissionsgrad, Reflexion, Atmosphäre</p>
+                    </div>
+                    <div class="agenda-item" data-number="05">
+                        <h3>Vergleich Typ-K</h3>
+                        <p>Pyrometer vs. Thermoelemente</p>
+                    </div>
+                    <div class="agenda-item" data-number="06">
+                        <h3>Zusammenfassung</h3>
+                        <p>Fazit und Ausblick</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Motivation -->
+        <section class="slide" id="slide3">
+            <div class="slide-content">
+                <span class="chapter-badge">01 Einführung</span>
+                <h2>Warum optische Temperaturmessung?</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔬</div>
+                            <h3>Berührungslos</h3>
+                            <p>Kein thermischer Kontakt erforderlich</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Schnell</h3>
+                            <p>Ansprechzeit im Millisekundenbereich</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔄</div>
+                            <h3>Bewegte Objekte</h3>
+                            <p>Rotierende Teile, Förderbänder</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="feature-card">
+                            <div class="feature-icon">🌡️</div>
+                            <h3>Extreme Temperaturen</h3>
+                            <p>Bis über 3000°C messbar</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🛡️</div>
+                            <h3>Verschleißfrei</h3>
+                            <p>Keine mechanische Belastung</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏭</div>
+                            <h3>Industrietauglich</h3>
+                            <p>Metall, Glas, Halbleiter</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Schwarzer Strahler -->
+        <section class="slide" id="slide4">
+            <div class="slide-content">
+                <span class="chapter-badge">02 Physikalische Grundlagen</span>
+                <h2>Wärmestrahlung & Schwarzer Strahler</h2>
+                <div class="info-box">
+                    <p>Jeder Körper mit T > 0 K emittiert elektromagnetische Strahlung</p>
+                </div>
+                <div class="concept-cards">
+                    <div class="concept-card dark">
+                        <h3>Schwarzer Strahler</h3>
+                        <div class="concept-visual">■■■■■</div>
+                        <ul>
+                            <li>Absorbiert alle einfallende Strahlung</li>
+                            <li>Emittiert maximal bei gegebener T</li>
+                            <li>Ideale Referenz (ε = 1)</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card gray">
+                        <h3>Grauer Strahler</h3>
+                        <div class="concept-visual">▓▓▓▓▓</div>
+                        <ul>
+                            <li>Emissionsgrad ε < 1</li>
+                            <li>Konstant über alle Wellenlängen</li>
+                            <li>Typisch für reale Materialien</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Planck -->
+        <section class="slide" id="slide5">
+            <div class="slide-content">
+                <span class="chapter-badge">02 Physikalische Grundlagen</span>
+                <h2>Plancksches Strahlungsgesetz</h2>
+                <div class="formula-box main-formula">
+                    <div class="formula">
+                        M<sub>λ</sub>(λ, T) = <span class="frac"><span class="num">2πhc²</span><span class="denom">λ⁵</span></span> · <span class="frac"><span class="num">1</span><span class="denom">e<sup>hc/λk<sub>B</sub>T</sup> − 1</span></span>
+                    </div>
+                </div>
+                <div class="variables-grid">
+                    <div class="variable">
+                        <span class="var-symbol">M<sub>λ</sub></span>
+                        <span class="var-desc">Spektrale Ausstrahlung</span>
+                        <span class="var-unit">W/(m²·µm)</span>
+                    </div>
+                    <div class="variable">
+                        <span class="var-symbol">λ</span>
+                        <span class="var-desc">Wellenlänge</span>
+                        <span class="var-unit">m</span>
+                    </div>
+                    <div class="variable">
+                        <span class="var-symbol">T</span>
+                        <span class="var-desc">Temperatur</span>
+                        <span class="var-unit">K</span>
+                    </div>
+                    <div class="variable">
+                        <span class="var-symbol">h</span>
+                        <span class="var-desc">Planck-Konstante</span>
+                        <span class="var-unit">6,626×10⁻³⁴ J·s</span>
+                    </div>
+                    <div class="variable">
+                        <span class="var-symbol">c</span>
+                        <span class="var-desc">Lichtgeschwindigkeit</span>
+                        <span class="var-unit">2,998×10⁸ m/s</span>
+                    </div>
+                    <div class="variable">
+                        <span class="var-symbol">k<sub>B</sub></span>
+                        <span class="var-desc">Boltzmann-Konstante</span>
+                        <span class="var-unit">1,381×10⁻²³ J/K</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Wien -->
+        <section class="slide" id="slide6">
+            <div class="slide-content">
+                <span class="chapter-badge">02 Physikalische Grundlagen</span>
+                <h2>Wiensches Verschiebungsgesetz</h2>
+                <div class="formula-box highlight">
+                    <div class="formula">λ<sub>max</sub> = <span class="frac"><span class="num">2897,8 µm·K</span><span class="denom">T</span></span></div>
+                </div>
+                <p class="formula-note">Das Maximum der Strahlungsintensität verschiebt sich mit der Temperatur</p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Temperatur</th>
+                            <th>λ<sub>max</sub></th>
+                            <th>Spektralbereich</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>300 K (27°C)</td><td>9,66 µm</td><td class="spectral-mir">Mittleres IR</td></tr>
+                        <tr><td>500 K (227°C)</td><td>5,80 µm</td><td class="spectral-mir">Mittleres IR</td></tr>
+                        <tr><td>1000 K (727°C)</td><td>2,90 µm</td><td class="spectral-nir">Nahes IR</td></tr>
+                        <tr><td>3000 K</td><td>0,97 µm</td><td class="spectral-vis">Nahes IR / Sichtbar</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Slide 7: Stefan-Boltzmann -->
+        <section class="slide" id="slide7">
+            <div class="slide-content">
+                <span class="chapter-badge">02 Physikalische Grundlagen</span>
+                <h2>Stefan-Boltzmann-Gesetz</h2>
+                <div class="two-formulas">
+                    <div class="formula-box">
+                        <span class="formula-label">Schwarzer Strahler</span>
+                        <div class="formula">M = σ · T⁴</div>
+                    </div>
+                    <div class="formula-box highlight">
+                        <span class="formula-label">Realer Körper</span>
+                        <div class="formula">M = ε · σ · T⁴</div>
+                    </div>
+                </div>
+                <div class="constant-box">
+                    <span class="const-label">Stefan-Boltzmann-Konstante:</span>
+                    <span class="const-value">σ = 5,670 × 10⁻⁸ W/(m²·K⁴)</span>
+                </div>
+                <div class="key-insight">
+                    <div class="insight-icon">💡</div>
+                    <p>Die abgestrahlte Leistung wächst mit der <strong>4. Potenz</strong> der Temperatur!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Emissionsgrad -->
+        <section class="slide" id="slide8">
+            <div class="slide-content">
+                <span class="chapter-badge">02 Physikalische Grundlagen</span>
+                <h2>Emissionsgrad ε</h2>
+                <div class="formula-box small">
+                    <div class="formula">ε = M<sub>real</sub> / M<sub>schwarzer Körper</sub></div>
+                </div>
+                <div class="emission-table-container">
+                    <table class="emission-table">
+                        <thead>
+                            <tr><th>Material</th><th>ε</th><th class="bar-col">Visualisierung</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Schwarzer Strahler</td><td>1,00</td><td><div class="bar" style="width:100%"></div></td></tr>
+                            <tr><td>Menschliche Haut</td><td>0,98</td><td><div class="bar" style="width:98%"></div></td></tr>
+                            <tr><td>Oxidierter Stahl</td><td>0,90</td><td><div class="bar" style="width:90%"></div></td></tr>
+                            <tr><td>Glas</td><td>0,90</td><td><div class="bar" style="width:90%"></div></td></tr>
+                            <tr><td>Oxidiertes Kupfer</td><td>0,65</td><td><div class="bar" style="width:65%"></div></td></tr>
+                            <tr><td>Oxidiertes Aluminium</td><td>0,25</td><td><div class="bar" style="width:25%"></div></td></tr>
+                            <tr><td>Poliertes Aluminium</td><td>0,05</td><td><div class="bar" style="width:5%"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <p>Der Emissionsgrad ist die <strong>kritischste Fehlerquelle</strong> bei der Pyrometrie!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Systemaufbau -->
+        <section class="slide" id="slide9">
+            <div class="slide-content">
+                <span class="chapter-badge">03 Systemaufbau</span>
+                <h2>Grundprinzip eines Pyrometers</h2>
+                <div class="system-diagram">
+                    <div class="diagram-flow">
+                        <div class="component object">
+                            <div class="component-icon">🔥</div>
+                            <span>Messobjekt</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="component optics">
+                            <div class="component-icon">🔍</div>
+                            <span>Optik</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="component filter">
+                            <div class="component-icon">📊</div>
+                            <span>Filter</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="component detector">
+                            <div class="component-icon">📡</div>
+                            <span>Detektor</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="component signal">
+                            <div class="component-icon">⚙️</div>
+                            <span>Signal</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="component output">
+                            <div class="component-icon">📤</div>
+                            <span>Ausgang</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="output-types">
+                    <div class="output-card">
+                        <span class="output-label">Analog</span>
+                        <span class="output-value">4-20 mA</span>
+                    </div>
+                    <div class="output-card highlight">
+                        <span class="output-label">Typ-K</span>
+                        <span class="output-value">mV (TE)</span>
+                    </div>
+                    <div class="output-card">
+                        <span class="output-label">Digital</span>
+                        <span class="output-value">RS485</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Detektoren -->
+        <section class="slide" id="slide10">
+            <div class="slide-content">
+                <span class="chapter-badge">03 Systemaufbau</span>
+                <h2>Detektortypen</h2>
+                <div class="detector-grid">
+                    <div class="detector-card">
+                        <h3>Thermopile</h3>
+                        <div class="detector-specs">
+                            <div class="spec"><span class="spec-label">λ-Bereich:</span><span>2–20 µm</span></div>
+                            <div class="spec"><span class="spec-label">T-Bereich:</span><span>-50 bis 500°C</span></div>
+                            <div class="spec"><span class="spec-label">Ansprechzeit:</span><span>10–100 ms</span></div>
+                        </div>
+                        <p class="detector-principle">Seebeck-Effekt: IR → ΔT → Spannung</p>
+                    </div>
+                    <div class="detector-card">
+                        <h3>Pyroelektrisch</h3>
+                        <div class="detector-specs">
+                            <div class="spec"><span class="spec-label">λ-Bereich:</span><span>2–20 µm</span></div>
+                            <div class="spec"><span class="spec-label">T-Bereich:</span><span>0 bis 1000°C</span></div>
+                            <div class="spec"><span class="spec-label">Ansprechzeit:</span><span>1–10 ms</span></div>
+                        </div>
+                        <p class="detector-principle">Polarisationsänderung bei dT/dt</p>
+                    </div>
+                    <div class="detector-card">
+                        <h3>InGaAs Photodiode</h3>
+                        <div class="detector-specs">
+                            <div class="spec"><span class="spec-label">λ-Bereich:</span><span>0,9–1,7 µm</span></div>
+                            <div class="spec"><span class="spec-label">T-Bereich:</span><span>300 bis 2000°C</span></div>
+                            <div class="spec"><span class="spec-label">Ansprechzeit:</span><span>< 0,1 ms</span></div>
+                        </div>
+                        <p class="detector-principle">Quanteneffekt: Photon → e⁻-Loch-Paar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Messkette -->
+        <section class="slide" id="slide11">
+            <div class="slide-content">
+                <span class="chapter-badge">03 Kenngrößenerfassung</span>
+                <h2>Wie der Sensor Kenngrößen aufnimmt</h2>
+                <div class="process-chain">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Emission</h4>
+                            <p>M = ε·σ·T⁴</p>
+                            <span class="step-unit">Wärmestrahlung</span>
+                        </div>
+                    </div>
+                    <div class="chain-arrow">▶</div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Optik</h4>
+                            <p>Fokussierung</p>
+                            <span class="step-unit">D:S-Verhältnis</span>
+                        </div>
+                    </div>
+                    <div class="chain-arrow">▶</div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Detektion</h4>
+                            <p>IR → U/I</p>
+                            <span class="step-unit">µV – mV</span>
+                        </div>
+                    </div>
+                    <div class="chain-arrow">▶</div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Berechnung</h4>
+                            <p>T = ⁴√(Φ/K·σ)</p>
+                            <span class="step-unit">°C / K</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="output-kenngroessen">
+                    <h4>Erfasste Kenngrößen:</h4>
+                    <div class="kenngroessen-list">
+                        <span class="kg primary">Temperatur T</span>
+                        <span class="kg">Strahlungsintensität</span>
+                        <span class="kg">Emissionsgrad ε</span>
+                        <span class="kg">Rohsignal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Typ-K Schnittstelle -->
+        <section class="slide" id="slide12">
+            <div class="slide-content">
+                <span class="chapter-badge">03 Schnittstelle</span>
+                <h2>Typ-K-Schnittstelle</h2>
+                <div class="typk-specs">
+                    <div class="spec-card">
+                        <span class="spec-title">Materialpaarung</span>
+                        <span class="spec-value">NiCr-Ni (Chromel-Alumel)</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-title">Temperaturbereich</span>
+                        <span class="spec-value">-200 bis +1372°C</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-title">Thermospannung</span>
+                        <span class="spec-value">~41 µV/K</span>
+                    </div>
+                    <div class="spec-card">
+                        <span class="spec-title">Genauigkeit Kl. 1</span>
+                        <span class="spec-value">±1,5°C oder ±0,4%</span>
+                    </div>
+                </div>
+                <div class="integration-box">
+                    <h4>Vorteile der Typ-K-Kompatibilität:</h4>
+                    <ul class="benefits-list">
+                        <li>✓ Austauschbarkeit mit echten Thermoelementen</li>
+                        <li>✓ Nutzung vorhandener Infrastruktur</li>
+                        <li>✓ Keine Änderung an Auswerteelektronik</li>
+                        <li>✓ Standardisiert nach IEC 60584-1</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Einflussfaktoren -->
+        <section class="slide" id="slide13">
+            <div class="slide-content">
+                <span class="chapter-badge">04 Einflussfaktoren</span>
+                <h2>Was beeinflusst die Messung?</h2>
+                <div class="influence-grid">
+                    <div class="influence-card objekt">
+                        <h3>🎯 Objekt</h3>
+                        <ul>
+                            <li>Emissionsgrad</li>
+                            <li>Oberflächenbeschaffenheit</li>
+                            <li>Material</li>
+                            <li>Geometrie</li>
+                        </ul>
+                    </div>
+                    <div class="influence-card umgebung">
+                        <h3>🌍 Umgebung</h3>
+                        <ul>
+                            <li>Atmosphäre (CO₂, H₂O)</li>
+                            <li>Staub / Rauch</li>
+                            <li>Fremdstrahlung</li>
+                            <li>Reflexionen</li>
+                        </ul>
+                    </div>
+                    <div class="influence-card geraet">
+                        <h3>⚙️ Gerät</h3>
+                        <ul>
+                            <li>Optikverschmutzung</li>
+                            <li>Fokussierung</li>
+                            <li>Spektralbereich</li>
+                            <li>Kalibrierung</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Emissionsgrad-Fehler -->
+        <section class="slide" id="slide14">
+            <div class="slide-content">
+                <span class="chapter-badge">04 Einflussfaktoren</span>
+                <h2>Fehler durch falschen Emissionsgrad</h2>
+                <p class="scenario">Wahre Temperatur: <strong>500°C</strong> | Eingestellter ε: <strong>0,90</strong></p>
+                <div class="error-table-container">
+                    <table class="error-table">
+                        <thead>
+                            <tr>
+                                <th>Wahrer ε</th>
+                                <th>Anzeige</th>
+                                <th>Fehler</th>
+                                <th class="error-bar-col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="correct"><td>0,90</td><td>500°C</td><td>0°C</td><td><div class="error-bar zero"></div></td></tr>
+                            <tr><td>0,85</td><td>508°C</td><td>+8°C</td><td><div class="error-bar" style="width:8%"></div></td></tr>
+                            <tr><td>0,80</td><td>517°C</td><td>+17°C</td><td><div class="error-bar" style="width:17%"></div></td></tr>
+                            <tr><td>0,70</td><td>539°C</td><td>+39°C</td><td><div class="error-bar" style="width:39%"></div></td></tr>
+                            <tr class="severe"><td>0,50</td><td>603°C</td><td>+103°C</td><td><div class="error-bar" style="width:100%"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="caution-box">
+                    <span class="caution-icon">🚨</span>
+                    <p>Unterschätzung von ε → <strong>Überschätzung der Temperatur</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Vergleich -->
+        <section class="slide" id="slide15">
+            <div class="slide-content">
+                <span class="chapter-badge">05 Vergleich</span>
+                <h2>Pyrometer vs. Thermoelement Typ K</h2>
+                <div class="comparison-table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspekt</th>
+                                <th>Thermoelement</th>
+                                <th>Pyrometer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Prinzip</td>
+                                <td>Seebeck-Effekt</td>
+                                <td>Planck-Strahlung</td>
+                            </tr>
+                            <tr>
+                                <td>Kontakt</td>
+                                <td class="con">Erforderlich</td>
+                                <td class="pro">Berührungslos</td>
+                            </tr>
+                            <tr>
+                                <td>Ansprechzeit</td>
+                                <td class="con">0,5 – 60 s</td>
+                                <td class="pro">1 – 100 ms</td>
+                            </tr>
+                            <tr>
+                                <td>Max. Temperatur</td>
+                                <td>~1372°C</td>
+                                <td class="pro">> 3000°C</td>
+                            </tr>
+                            <tr>
+                                <td>Emissionsgrad</td>
+                                <td class="pro">Irrelevant</td>
+                                <td class="con">Kritisch</td>
+                            </tr>
+                            <tr>
+                                <td>Kosten</td>
+                                <td class="pro">Günstig</td>
+                                <td class="con">Höher</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Anwendungsempfehlung -->
+        <section class="slide" id="slide16">
+            <div class="slide-content">
+                <span class="chapter-badge">05 Vergleich</span>
+                <h2>Anwendungsempfehlungen</h2>
+                <div class="recommendation-grid">
+                    <div class="recommendation-card te">
+                        <h3>🔌 Thermoelement</h3>
+                        <ul>
+                            <li>Geschlossene Räume / Öfen</li>
+                            <li>Unbekannte Oberflächeneigenschaften</li>
+                            <li>Höchste Genauigkeitsanforderungen</li>
+                            <li>Niedrige Temperaturen (< 100°C)</li>
+                            <li>Langzeitmessungen</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card pyro">
+                        <h3>📡 Pyrometer</h3>
+                        <ul>
+                            <li>Bewegte Objekte (Walzstraßen)</li>
+                            <li>Sehr hohe Temperaturen (> 1200°C)</li>
+                            <li>Schnelle Temperaturänderungen</li>
+                            <li>Unzugängliche Messstellen</li>
+                            <li>Hygienische Anforderungen</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Zusammenfassung -->
+        <section class="slide" id="slide17">
+            <div class="slide-content">
+                <span class="chapter-badge">06 Zusammenfassung</span>
+                <h2>Kernaussagen</h2>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-number">1</div>
+                        <h4>Physikalische Basis</h4>
+                        <p>Plancksches Strahlungsgesetz verknüpft Strahlung eindeutig mit Temperatur</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-number">2</div>
+                        <h4>Emissionsgrad</h4>
+                        <p>Kritischster Parameter – erfordert sorgfältige Bestimmung</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-number">3</div>
+                        <h4>Systemintegration</h4>
+                        <p>Typ-K-Schnittstelle für nahtlose Integration in bestehende Systeme</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-number">4</div>
+                        <h4>Anwendungsspezifisch</h4>
+                        <p>Wahl zwischen Pyrometer und TE hängt von Anforderungen ab</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 18: Ausblick -->
+        <section class="slide" id="slide18">
+            <div class="slide-content">
+                <span class="chapter-badge">06 Ausblick</span>
+                <h2>Entwicklungstrends</h2>
+                <div class="trends-grid">
+                    <div class="trend-card">
+                        <div class="trend-icon">🌈</div>
+                        <h4>Mehrwellenlängen-Pyrometrie</h4>
+                        <p>Automatische Emissionsgradkorrektur</p>
+                    </div>
+                    <div class="trend-card">
+                        <div class="trend-icon">🤖</div>
+                        <h4>Intelligente Sensoren</h4>
+                        <p>Selbstkalibrierend mit KI-Unterstützung</p>
+                    </div>
+                    <div class="trend-card">
+                        <div class="trend-icon">📱</div>
+                        <h4>Miniaturisierung</h4>
+                        <p>Integration in IoT-Systeme</p>
+                    </div>
+                    <div class="trend-card">
+                        <div class="trend-icon">🔬</div>
+                        <h4>Verbesserte Detektoren</h4>
+                        <p>Höhere Empfindlichkeit und Bandbreite</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 19: Ende -->
+        <section class="slide" id="slide19">
+            <div class="slide-content title-slide end-slide">
+                <div class="title-decoration"></div>
+                <h1>Vielen Dank!</h1>
+                <h2>für Ihre Aufmerksamkeit</h2>
+                <div class="questions-box">
+                    <span class="questions-icon">❓</span>
+                    <p>Fragen?</p>
+                </div>
+                <div class="end-meta">
+                    <p>Optische Temperatursensoren mit Typ-K-Schnittstelle</p>
+                    <p class="thesis">Bachelorarbeit</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="slide-nav">
+            <button class="nav-btn prev" id="prevBtn">←</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">19</span></span>
+            <button class="nav-btn next" id="nextBtn">→</button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
